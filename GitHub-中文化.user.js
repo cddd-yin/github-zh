@@ -2,7 +2,7 @@
 // @name         GitHub 中文化 · 界面翻译
 // @name:en      GitHub Chinese UI
 // @namespace    https://github.com/cddd-yin/github-zh
-// @version      1.6.0
+// @version      1.6.1
 // @homepageURL  https://github.com/cddd-yin/github-zh
 // @supportURL   https://github.com/cddd-yin/github-zh/issues
 // @updateURL    https://raw.githubusercontent.com/cddd-yin/github-zh/main/GitHub-%E4%B8%AD%E6%96%87%E5%8C%96.user.js
@@ -29,6 +29,9 @@
  *   4. 油猴菜单可随时开关，关闭时还原成英文。
  *
  * 更新记录：
+ *   v1.6.1  新增 PR 合并说明（wants to merge / merged N commits into ... from ...）、
+ *           检查项计数（checks passed / failed / failing, successful / in progress / skipped）、
+ *           Released/Updated/Created/Merged/Closed on <日期> 与 Open/Closed/Draft/watching 动态句式。
  *   v1.6.0  词库再扩 108 条覆盖 2025-2026 新界面：Copilot / Models /
  *           Agent 会话、Sub-issues（子议题）与关联关系、PR 合并队列与
  *           自动合并、Rulesets / 供应链安全 / 代码质量、文件操作与仓库设置；
@@ -1042,7 +1045,14 @@
     [/^forked from (.+)$/i, '复刻自 $1'],
     [/^Fork your own copy of (.+)$/i, '复刻 $1 到你自己的账户'],
 
-    /* 计数类 */
+    /* 计数与日期动作类（更具体的 on / PR 合并句式置于通用规则之前） */
+    [/^wants to merge (\d[\d,]*) commits? into (.+) from (.+)$/i, '希望将 $1 个提交从 $3 合并至 $2'],
+    [/^merged (\d[\d,]*) commits? into (.+) from (.+)$/i, '已将 $1 个提交从 $3 合并至 $2'],
+    [/^Released on (.+)$/i, function (m, d) { return '发布于 ' + (zhDateTime(d) || d); }],
+    [/^Updated on (.+)$/i, function (m, d) { return '更新于 ' + (zhDateTime(d) || d); }],
+    [/^Created on (.+)$/i, function (m, d) { return '创建于 ' + (zhDateTime(d) || d); }],
+    [/^Merged on (.+)$/i, function (m, d) { return '合并于 ' + (zhDateTime(d) || d); }],
+    [/^Closed on (.+)$/i, function (m, d) { return '关闭于 ' + (zhDateTime(d) || d); }],
     [/^Commits on (.+)$/i, function (m, d) { return '提交于 ' + (zhDateTime(d) || d); }],
     [/^Updated (.+)$/i, function (m, d) { return '更新于 ' + (zhDateTime(d) || d); }],
     [/^Last updated (.+)$/i, function (m, d) { return '最近更新于 ' + (zhDateTime(d) || d); }],
@@ -1183,6 +1193,17 @@
       const unit = map[noun.toLowerCase()];
       return unit ? '查看全部 ' + n + ' ' + unit : m;
     }],
+
+    /* ---------- v1.6.1：检查汇总 / 计数 ---------- */
+    [/^(\d[\d,]*) checks? passed$/i, '$1 项检查已通过'],
+    [/^(\d[\d,]*) checks? failed$/i, '$1 项检查未通过'],
+    [/^(\d[\d,]*) failing, (\d[\d,]*) successful checks?$/i, '$1 项失败，$2 项通过'],
+    [/^(\d[\d,]*) in progress$/i, '$1 项进行中'],
+    [/^(\d[\d,]*) skipped$/i, '$1 项已跳过'],
+    [/^(\d[\d.,]*[kKmM]?) watching$/i, '$1 人正在关注'],
+    [/^(\d[\d,]*) Open$/, '$1 个开启'],
+    [/^(\d[\d,]*) Closed$/, '$1 个已关闭'],
+    [/^(\d[\d,]*) Draft$/, '$1 个草稿'],
   ];
 
   /* ==================== 3. 不翻译区域 ====================
@@ -1642,7 +1663,7 @@
     /* 调试入口：控制台可用 window.__ghzh.setEnabled(false) 等 */
     try {
       window.__ghzh = {
-        version: '1.6.0',
+        version: '1.6.1',
         isEnabled: () => enabled,
         setEnabled,
         translateRoot,

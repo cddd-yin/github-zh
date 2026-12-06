@@ -598,7 +598,7 @@
 
     /* ---------- v1.6.0：2025-2026 新界面词条、句式与快捷键 ---------- */
     test('v1.6.0：版本号与 isEnabled 导出', function () {
-      assertEq(g.version, '1.6.0');
+      assertEq(g.version, '1.6.1');
       assertEq(g.isEnabled(), true);
     });
     test('v1.6.0：Copilot / Models / Agent 词条', function () {
@@ -659,6 +659,16 @@
         box.remove();
         g.setEnabled(true, true);
       }
+    });
+    test('v1.6.1：PR 合并说明、检查汇总与日期动作句式', function () {
+      assertEq(g.translateCore('wants to merge 3 commits into main from feat/ui'), '希望将 3 个提交从 feat/ui 合并至 main');
+      assertEq(g.translateCore('merged 1 commit into main from fix/bug'), '已将 1 个提交从 fix/bug 合并至 main');
+      assertEq(g.translateCore('5 checks passed'), '5 项检查已通过');
+      assertEq(g.translateCore('2 failing, 6 successful checks'), '2 项失败，6 项通过');
+      assertEq(g.translateCore('Released on Dec 6, 2026'), '发布于 2026年12月6日');
+      assertEq(g.translateCore('1.2k watching'), '1.2k 人正在关注');
+      assertEq(g.translateCore('14 Open'), '14 个开启');
+      assertEq(g.translateCore('3 Draft'), '3 个草稿');
     });
 
     try { localStorage.removeItem('ghzh:enabled'); } catch (e) {}
