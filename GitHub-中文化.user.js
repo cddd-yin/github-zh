@@ -2,7 +2,7 @@
 // @name         GitHub 中文化 · 界面翻译
 // @name:en      GitHub Chinese UI
 // @namespace    https://github.com/cddd-yin/github-zh
-// @version      1.5.0
+// @version      1.6.0
 // @homepageURL  https://github.com/cddd-yin/github-zh
 // @supportURL   https://github.com/cddd-yin/github-zh/issues
 // @updateURL    https://raw.githubusercontent.com/cddd-yin/github-zh/main/GitHub-%E4%B8%AD%E6%96%87%E5%8C%96.user.js
@@ -29,6 +29,11 @@
  *   4. 油猴菜单可随时开关，关闭时还原成英文。
  *
  * 更新记录：
+ *   v1.6.0  词库再扩 108 条覆盖 2025-2026 新界面：Copilot / Models /
+ *           Agent 会话、Sub-issues（子议题）与关联关系、PR 合并队列与
+ *           自动合并、Rulesets / 供应链安全 / 代码质量、文件操作与仓库设置；
+ *           新增子议题进度、审阅状态、开启/关闭统计等动态句式；
+ *           新增 Alt+Shift+Z 快捷键随时切换中英文（编辑框内自动忽略）。
  *   v1.5.0  动态属性即时翻译；安全还原页面最新状态；修复节点移出跳过区域后
  *           漏翻、Shadow DOM 正文误翻；合并重叠增量扫描，避免重复遍历。
  *   v1.4.0  词库再扩 120+ 条并新增句法与属性规则：动作（Actions）页
@@ -801,6 +806,131 @@
     'inclusion': '包容性',
     'social impact': '社会影响',
     'shop': '商店',
+
+    /* ---------- v1.6.0：Copilot / Models / Agent ---------- */
+    'ask copilot': '询问 Copilot',
+    'copilot chat': 'Copilot 对话',
+    'copilot workspace': 'Copilot 工作区',
+    'copilot spaces': 'Copilot 空间',
+    'open with copilot': '用 Copilot 打开',
+    'explain this code': '解释这段代码',
+    'copilot code review': 'Copilot 代码审查',
+    'request copilot review': '请求 Copilot 审查',
+    'summarize changes': '总结变更',
+    'generate summary': '生成摘要',
+    'copilot instructions': 'Copilot 指令',
+    'models': '模型',
+    'github models': 'GitHub 模型',
+    'extensions': '扩展',
+    'agent sessions': '代理会话',
+    'mission control': '任务控制台',
+
+    /* ---------- v1.6.0：子议题 / 关联关系 / 议题类型 ---------- */
+    'sub-issues': '子议题',
+    'create sub-issue': '创建子议题',
+    'add existing issue': '添加已有议题',
+    'add sub-issue': '添加子议题',
+    'relationships': '关联关系',
+    'parent issue': '父议题',
+    'add parent': '添加父议题',
+    'remove parent': '移除父议题',
+    'blocked by': '被阻塞于',
+    'blocking': '正在阻塞',
+    'mark as blocked by': '标记为被阻塞于',
+    'mark as blocking': '标记为正在阻塞',
+    'tracked by': '被追踪于',
+    'tracks': '追踪',
+    'issue type': '议题类型',
+    'add issue type': '添加议题类型',
+    'no issue type': '无议题类型',
+    'change issue type': '更改议题类型',
+
+    /* ---------- v1.6.0：PR 合并队列 / 自动合并 / 审阅 / 差异 ---------- */
+    'merge queue': '合并队列',
+    'add to merge queue': '加入合并队列',
+    'remove from merge queue': '移出合并队列',
+    'enable auto-merge': '启用自动合并',
+    'disable auto-merge': '停用自动合并',
+    'auto-merge enabled': '已启用自动合并',
+    'create a merge commit': '创建合并提交',
+    'confirm squash and merge': '确认压缩并合并',
+    'confirm rebase and merge': '确认变基并合并',
+    'update with merge commit': '通过合并提交更新',
+    'update with rebase': '通过变基更新',
+    're-request review': '重新请求审查',
+    'add single comment': '添加单条评论',
+    'start a review': '开始审查',
+    'finish your review': '完成审查',
+    'hide comment': '隐藏评论',
+    'reference in new issue': '在新议题中引用',
+    'mark as viewed': '标记为已查看',
+    'load diff': '加载差异',
+    'large diffs are not rendered by default.': '默认不渲染大型差异。',
+    'merge without waiting for requirements to be met': '不等待满足要求直接合并',
+    'all checks have passed': '所有检查已通过',
+    'some checks were not successful': '部分检查未通过',
+    'merging is blocked': '合并已受阻',
+    'this branch has no conflicts with the base branch': '此分支与基础分支没有冲突',
+
+    /* ---------- v1.6.0：安全 / 规则集 / 供应链 / 操作与计费 ---------- */
+    'rulesets': '规则集',
+    'rules': '规则',
+    'branch protection rules': '分支保护规则',
+    'code security': '代码安全',
+    'secret scanning': '密钥扫描',
+    'dependabot alerts': 'Dependabot 警报',
+    'supply chain': '供应链',
+    'dependency graph': '依赖关系图',
+    'software bill of materials': '软件物料清单',
+    'security advisories': '安全公告',
+    'attestations': '证明',
+    'runners': '运行器',
+    'caches': '缓存',
+    'usage metrics': '用量指标',
+    'billing and licensing': '账单与许可',
+    'advanced security': '高级安全',
+    'security policy': '安全策略',
+    'security overview': '安全概览',
+    'code quality': '代码质量',
+    'push protection': '推送保护',
+
+    /* ---------- v1.6.0：文件 / 仓库 / 议题与通知操作 ---------- */
+    'view raw': '查看原始内容',
+    'symbols': '符号',
+    'jump to line': '跳转到行',
+    'copy full sha': '复制完整 SHA',
+    'copy link to issue': '复制议题链接',
+    'copy link to comment': '复制评论链接',
+    'use this template': '使用此模板',
+    'open in a codespace': '在 Codespace 中打开',
+    'create codespace on main': '在 main 上创建 Codespace',
+    'sync fork': '同步复刻',
+    'discard commits': '丢弃提交',
+    'contribute': '贡献',
+    'close as completed': '作为已完成关闭',
+    'close as not planned': '作为不计划处理关闭',
+    'reopen with comment': '评论并重新开启',
+    'duplicate': '重复',
+    'pin issue': '置顶议题',
+    'unpin issue': '取消置顶议题',
+    'customize': '自定义',
+    'mark as unread': '标记为未读',
+    'unsave': '取消保存',
+    'move to': '移动到',
+    'group by': '分组依据',
+    'view options': '视图选项',
+    'add to project': '添加到项目',
+    'remove from project': '从项目移除',
+    'moderation options': '审核选项',
+    'interaction limits': '互动限制',
+    'code review limits': '代码审查限制',
+    'autolink references': '自动链接引用',
+    'general': '常规',
+    'community standards': '社区规范',
+    'code frequency': '代码频率',
+    'traffic': '流量',
+    'pulse': '动态脉搏',
+    'network': '网络图',
   };
 
   /* ==================== 2. 动态句式（正则） ====================
@@ -1030,6 +1160,29 @@
     [/^This user has previously committed to the (.+) repository\.$/, '此用户此前曾向 $1 仓库提交过。'],
     [/^This user is a member of the (.+) organization\.$/, '此用户是 $1 组织的成员。'],
     [/^GitHub on (.+)$/, 'GitHub 在 $1'],
+
+    /* ---------- v1.6.0：子议题 / 审阅 / Copilot / 列表汇总 ---------- */
+    [/^Sub-issues \((\d[\d,]*)\/(\d[\d,]*)\)$/i, '子议题（$1/$2）'],
+    [/^(\d[\d,]*) of (\d[\d,]*) sub-issues?( completed)?$/i, function (m, done, total, completed) {
+      return completed ? '已完成 ' + done + '/' + total + ' 个子议题' : done + '/' + total + ' 个子议题';
+    }],
+    [/^(\d[\d,]*) open, (\d[\d,]*) closed$/i, '$1 个开启，$2 个已关闭'],
+    [/^(\d[\d,]*) pending$/i, '$1 项待处理'],
+    [/^(\d[\d,]*) approved$/i, '$1 项已批准'],
+    [/^(\d[\d,]*) requested changes$/i, '$1 项请求修改'],
+    [/^Approved by (.+)$/, '已由 $1 批准'],
+    [/^Changes requested by (.+)$/, '$1 请求修改'],
+    [/^Ask Copilot about (.+)$/, '向 Copilot 询问 $1'],
+    [/^View all (\d[\d,]*) (comments|commits|files|branches|tags|checks|issues|pull requests|sub-issues|workflows|notifications)$/i, function (m, n, noun) {
+      const map = {
+        comments: '条评论', commits: '个提交', files: '个文件',
+        branches: '个分支', tags: '个标签', checks: '项检查',
+        issues: '个议题', 'pull requests': '个拉取请求', 'sub-issues': '个子议题',
+        workflows: '个工作流', notifications: '条通知',
+      };
+      const unit = map[noun.toLowerCase()];
+      return unit ? '查看全部 ' + n + ' ' + unit : m;
+    }],
   ];
 
   /* ==================== 3. 不翻译区域 ====================
@@ -1391,6 +1544,31 @@
     if (!silent) toast(SCRIPT_NAME + (enabled ? '：已开启' : '：已关闭'));
   }
 
+  let refreshToggleMenu = null;
+
+  function isEditableTarget(el) {
+    if (!el || el.nodeType !== 1) return false;
+    const tag = el.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+    if (el.isContentEditable) return true;
+    try {
+      return Boolean(el.closest && el.closest('[contenteditable]:not([contenteditable="false"])'));
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function onKeydown(e) {
+    if (!e || e.repeat || e.ctrlKey || e.metaKey) return;
+    if (!e.altKey || !e.shiftKey) return;
+    const key = String(e.key || '').toLowerCase();
+    if (key !== 'z' && e.code !== 'KeyZ') return;
+    if (isEditableTarget(e.target) || isEditableTarget(document.activeElement)) return;
+    e.preventDefault();
+    setEnabled(!enabled);
+    if (typeof refreshToggleMenu === 'function') refreshToggleMenu();
+  }
+
   function registerMenus() {
     if (typeof GM_registerMenuCommand !== 'function') return;
 
@@ -1406,7 +1584,7 @@
         }
       }
       menuId = GM_registerMenuCommand(
-        (enabled ? '✅' : '⛔') + ' ' + SCRIPT_NAME + '（点击' + (enabled ? '关闭' : '开启') + '）',
+        (enabled ? '✅' : '⛔') + ' ' + SCRIPT_NAME + '（点击' + (enabled ? '关闭' : '开启') + ' · Alt+Shift+Z）',
         () => {
           setEnabled(!enabled);
           if (canUnregister) updateToggleMenu();
@@ -1414,6 +1592,7 @@
       );
     };
 
+    refreshToggleMenu = canUnregister ? updateToggleMenu : null;
     updateToggleMenu();
 
     GM_registerMenuCommand('🔄 重新翻译当前页面', () => {
@@ -1451,6 +1630,7 @@
       if (!document.hidden) schedule(document);
     });
     window.addEventListener('focus', () => schedule(document));
+    window.addEventListener('keydown', onKeydown, true);
 
     if (enabled) {
       translateRoot(document);
@@ -1462,7 +1642,8 @@
     /* 调试入口：控制台可用 window.__ghzh.setEnabled(false) 等 */
     try {
       window.__ghzh = {
-        version: '1.5.0',
+        version: '1.6.0',
+        isEnabled: () => enabled,
         setEnabled,
         translateRoot,
         translateTitle,

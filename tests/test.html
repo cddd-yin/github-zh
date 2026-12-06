@@ -596,6 +596,71 @@
       assertEq(box.firstChild.title, '议题');
     });
 
+    /* ---------- v1.6.0：2025-2026 新界面词条、句式与快捷键 ---------- */
+    test('v1.6.0：版本号与 isEnabled 导出', function () {
+      assertEq(g.version, '1.6.0');
+      assertEq(g.isEnabled(), true);
+    });
+    test('v1.6.0：Copilot / Models / Agent 词条', function () {
+      assertEq(g.translateCore('Ask Copilot'), '询问 Copilot');
+      assertEq(g.translateCore('Copilot code review'), 'Copilot 代码审查');
+      assertEq(g.translateCore('GitHub Models'), 'GitHub 模型');
+      assertEq(g.translateCore('Agent sessions'), '代理会话');
+    });
+    test('v1.6.0：Sub-issues / 关联关系 / 议题类型词条', function () {
+      assertEq(g.translateCore('Sub-issues'), '子议题');
+      assertEq(g.translateCore('Create sub-issue'), '创建子议题');
+      assertEq(g.translateCore('Blocked by'), '被阻塞于');
+      assertEq(g.translateCore('Issue type'), '议题类型');
+    });
+    test('v1.6.0：PR 合并队列 / 自动合并 / 安全规则集词条', function () {
+      assertEq(g.translateCore('Merge queue'), '合并队列');
+      assertEq(g.translateCore('Enable auto-merge'), '启用自动合并');
+      assertEq(g.translateCore('All checks have passed'), '所有检查已通过');
+      assertEq(g.translateCore('Rulesets'), '规则集');
+      assertEq(g.translateCore('Supply chain'), '供应链');
+      assertEq(g.translateCore('Sync fork'), '同步复刻');
+    });
+    test('v1.6.0：子议题进度与审阅统计动态句式', function () {
+      assertEq(g.translateCore('Sub-issues (3/5)'), '子议题（3/5）');
+      assertEq(g.translateCore('2 of 5 sub-issues completed'), '已完成 2/5 个子议题');
+      assertEq(g.translateCore('12 open, 34 closed'), '12 个开启，34 个已关闭');
+      assertEq(g.translateCore('2 pending'), '2 项待处理');
+      assertEq(g.translateCore('Approved by octocat'), '已由 octocat 批准');
+      assertEq(g.translateCore('Ask Copilot about this file'), '向 Copilot 询问 this file');
+      assertEq(g.translateCore('View all 18 comments'), '查看全部 18 条评论');
+    });
+    test('v1.6.0：Alt+Shift+Z 快捷键可开关并还原，且在输入框内忽略', function () {
+      var box = sandbox('<span>Issues</span><input type="text">');
+      document.body.appendChild(box);
+      try {
+        g.setEnabled(true, true);
+        g.translateRoot(box);
+        assertEq(box.firstChild.textContent, '议题');
+
+        /* 在输入框内按 Alt+Shift+Z 必须忽略 */
+        var inp = box.querySelector('input');
+        inp.focus();
+        inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Z', code: 'KeyZ', altKey: true, shiftKey: true, bubbles: true, cancelable: true }));
+        assertEq(g.isEnabled(), true);
+        assertEq(box.firstChild.textContent, '议题');
+
+        /* 普通区域按 Alt+Shift+Z 切换关闭并还原 */
+        inp.blur();
+        document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Z', code: 'KeyZ', altKey: true, shiftKey: true, bubbles: true, cancelable: true }));
+        assertEq(g.isEnabled(), false);
+        assertEq(box.firstChild.textContent, 'Issues');
+
+        /* 再按一次重新开启 */
+        document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Z', code: 'KeyZ', altKey: true, shiftKey: true, bubbles: true, cancelable: true }));
+        assertEq(g.isEnabled(), true);
+        assertEq(box.firstChild.textContent, '议题');
+      } finally {
+        box.remove();
+        g.setEnabled(true, true);
+      }
+    });
+
     try { localStorage.removeItem('ghzh:enabled'); } catch (e) {}
 
     render(results, passed);
