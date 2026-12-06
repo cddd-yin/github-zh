@@ -2,7 +2,7 @@
 // @name         GitHub 中文化 · 界面翻译
 // @name:en      GitHub Chinese UI
 // @namespace    https://github.com/cddd-yin/github-zh
-// @version      1.6.1
+// @version      1.6.2
 // @homepageURL  https://github.com/cddd-yin/github-zh
 // @supportURL   https://github.com/cddd-yin/github-zh/issues
 // @updateURL    https://raw.githubusercontent.com/cddd-yin/github-zh/main/GitHub-%E4%B8%AD%E6%96%87%E5%8C%96.user.js
@@ -29,6 +29,9 @@
  *   4. 油猴菜单可随时开关，关闭时还原成英文。
  *
  * 更新记录：
+ *   v1.6.2  词库再扩 67 条覆盖 Actions 作业/日志/构建产物/部署环境、
+ *           Discussions 问答与 Gist/Releases 界面；新增作业完成数、
+ *           构建产物、回复/赞同/修订版本计数等动态句式。
  *   v1.6.1  新增 PR 合并说明（wants to merge / merged N commits into ... from ...）、
  *           检查项计数（checks passed / failed / failing, successful / in progress / skipped）、
  *           Released/Updated/Created/Merged/Closed on <日期> 与 Open/Closed/Draft/watching 动态句式。
@@ -934,6 +937,75 @@
     'traffic': '流量',
     'pulse': '动态脉搏',
     'network': '网络图',
+
+    /* ---------- v1.6.2：Actions 作业 / 日志 / 部署 / Discussions / Gist / Releases ---------- */
+    're-run jobs': '重新运行作业',
+    'workflow file': '工作流文件',
+    'view workflow file': '查看工作流文件',
+    'download log archive': '下载日志压缩包',
+    'delete all logs': '删除全部日志',
+    'view raw logs': '查看原始日志',
+    'search logs': '搜索日志',
+    'show timestamps': '显示时间戳',
+    'hide timestamps': '隐藏时间戳',
+    'annotations': '批注',
+    'usage': '用量',
+    'total duration': '总时长',
+    'billable time': '计费时长',
+    'triggered via': '触发方式',
+    'neutral': '中性',
+    'timed out': '已超时',
+    'action required': '需要操作',
+    'waiting': '等待中',
+    'stale': '已过时',
+    'active deployments': '活跃部署',
+    'deployment history': '部署历史',
+    'view deployment': '查看部署',
+    're-deploy': '重新部署',
+    'workflow runs': '工作流运行',
+    'disable workflow': '停用工作流',
+    'enable workflow': '启用工作流',
+    'create status badge': '创建状态徽章',
+    'set up a workflow yourself': '自行编写工作流',
+    'configure': '配置',
+    'start discussion': '发起讨论',
+    'mark as answer': '标记为答案',
+    'unmark as answer': '取消标记答案',
+    'answered': '已解答',
+    'unanswered': '未解答',
+    'upvote': '赞同',
+    'upvotes': '赞同数',
+    'polls': '投票',
+    'announcements': '公告',
+    'ideas': '想法',
+    'q&a': '问答',
+    'show and tell': '展示与分享',
+    'categories': '分类',
+    'most helpful': '最有帮助',
+    'top': '热门',
+    'latest activity': '最新动态',
+    'date created': '创建日期',
+    'transfer discussion': '转移讨论',
+    'delete discussion': '删除讨论',
+    'pin discussion': '置顶讨论',
+    'unpin discussion': '取消置顶讨论',
+    'all gists': '全部 Gist',
+    'starred gists': '已星标 Gist',
+    'create secret gist': '创建私密 Gist',
+    'create public gist': '创建公开 Gist',
+    'secret': '私密',
+    'revisions': '修订版本',
+    'embed': '嵌入',
+    'share': '分享',
+    'clone via https': '通过 HTTPS 克隆',
+    'clone via ssh': '通过 SSH 克隆',
+    'gist description...': 'Gist 描述…',
+    'filename including extension...': '文件名（含扩展名）…',
+    'delete gist': '删除 Gist',
+    'pre-release': '预发行版',
+    'unverified': '未验证',
+    'source code (zip)': '源代码 (zip)',
+    'source code (tar.gz)': '源代码 (tar.gz)',
   };
 
   /* ==================== 2. 动态句式（正则） ====================
@@ -1204,6 +1276,14 @@
     [/^(\d[\d,]*) Open$/, '$1 个开启'],
     [/^(\d[\d,]*) Closed$/, '$1 个已关闭'],
     [/^(\d[\d,]*) Draft$/, '$1 个草稿'],
+
+    /* ---------- v1.6.2：Actions 作业 / 构建产物 / 讨论回复与赞同 / Gist 修订 ---------- */
+    [/^(\d[\d,]*) jobs? completed$/i, '$1 个作业已完成'],
+    [/^(\d[\d,]*) artifacts?$/i, '$1 个构建产物'],
+    [/^(\d[\d,]*) replies$/i, '$1 条回复'],
+    [/^1 reply$/i, '1 条回复'],
+    [/^(\d[\d,]*) upvotes?$/i, '$1 次赞同'],
+    [/^(\d[\d,]*) revisions?$/i, '$1 个修订版本'],
   ];
 
   /* ==================== 3. 不翻译区域 ====================

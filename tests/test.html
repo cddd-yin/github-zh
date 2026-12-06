@@ -670,6 +670,18 @@
       assertEq(g.translateCore('14 Open'), '14 个开启');
       assertEq(g.translateCore('3 Draft'), '3 个草稿');
     });
+    test('v1.6.2：Actions 作业/构建产物、Discussions 回复赞同与 Gist 修订', function () {
+      assertEq(textOf('<button>Download log archive</button>'), '下载日志压缩包');
+      assertEq(textOf('<span>Mark as answer</span>'), '标记为答案');
+      assertEq(textOf('<span>Create secret gist</span>'), '创建私密 Gist');
+      assertEq(textOf('<span>Source code (zip)</span>'), '源代码 (zip)');
+      assertEq(g.translateCore('4 jobs completed'), '4 个作业已完成');
+      assertEq(g.translateCore('2 artifacts'), '2 个构建产物');
+      assertEq(g.translateCore('1 reply'), '1 条回复');
+      assertEq(g.translateCore('12 replies'), '12 条回复');
+      assertEq(g.translateCore('35 upvotes'), '35 次赞同');
+      assertEq(g.translateCore('3 revisions'), '3 个修订版本');
+    });
 
     try { localStorage.removeItem('ghzh:enabled'); } catch (e) {}
 
